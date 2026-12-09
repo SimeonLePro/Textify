@@ -1,14 +1,3 @@
-// ==UserScript==
-// @name         Textify
-// @namespace    https://github.com/SimeonLePro/Textify
-// @version      0.3.0
-// @description  Transform selected text locally, without AI APIs.
-// @author       SimeonLePro
-// @match        *://*/*
-// @grant        none
-// @run-at       document-idle
-// ==/UserScript==
-
 (function () {
     'use strict';
 
