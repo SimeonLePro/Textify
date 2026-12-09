@@ -673,5 +673,34 @@
         }
     });
 
+    
+    chrome.runtime.onMessage.addListener((message) => {
+        if (message.type !== "TEXTIFY_ACTION") return;
+
+        const processor = processors[message.action];
+
+        if (!processor || !message.text) return;
+
+        selectedText = message.text;
+
+        selected.textContent = selectedText;
+        result.textContent = '';
+
+        resultSection.style.display = 'none';
+        copyButton.textContent = '📋 Copy result';
+
+        panel.classList.add('open');
+
+        try {
+            currentResult = processor(selectedText);
+            result.textContent = currentResult;
+            resultSection.style.display = 'block';
+        } catch (error) {
+            result.textContent = 'Something went wrong: ' + error.message;
+            resultSection.style.display = 'block';
+        }
+    });
+
+
     console.log('[Textify] v0.3.0 successfully initialized!');
 })();
