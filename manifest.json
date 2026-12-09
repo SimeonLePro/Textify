@@ -2,11 +2,11 @@
 {
   "manifest_version": 3,
   "name": "Textify",
-  "version": "0.2.0",
-  "description": "Transform selected text directly from your browser context menu.",
+  "version": "0.4.0",
+  "description": "Transform selected text locally, without AI APIs.",
   "permissions": [
     "contextMenus",
-    "activeTab"
+    "clipboardWrite"
   ],
   "background": {
     "service_worker": "background.js"
@@ -14,7 +14,8 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["bridge.js"],
+      "js": ["content.js"],
+      "all_frames": true,
       "run_at": "document_idle"
     }
   ]
